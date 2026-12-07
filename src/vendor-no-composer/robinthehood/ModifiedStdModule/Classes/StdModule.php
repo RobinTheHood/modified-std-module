@@ -28,7 +28,7 @@ class StdModule
     public const UPDATE_ERROR = -1;
 
     /** @var int */
-    public const UPDATE_NOTHING = -1;
+    public const UPDATE_NOTHING = 0;
 
     /** @var int */
     public const UPDATE_SUCCESS = 1;
@@ -292,11 +292,30 @@ class StdModule
 
         $this->title = $this->getTitle();
 
-        $this->addMessage(
-            'Update von ' . $this->getConfig('TITLE') .
-            ' auf Version ' . $this->getVersion() . ' erfolgreich.',
-            self::MESSAGE_SUCCESS
-        );
+        switch ($status) {
+            case self::UPDATE_SUCCESS:
+                $this->addMessage(
+                    'Update von ' . $this->getConfig('TITLE') .
+                    ' auf Version ' . $this->getVersion() . ' erfolgreich.',
+                    self::MESSAGE_SUCCESS
+                );
+                break;
+
+            case self::UPDATE_ERROR:
+                $this->addMessage(
+                    'Update von ' . $this->getConfig('TITLE') .
+                    ' auf Version ' . $this->getVersion() . ' ist fehlgeschlagen.',
+                    self::MESSAGE_ERROR
+                );
+                break;
+
+            default:
+                $this->addMessage(
+                    'Das Modul hat nicht zurückgemeldet, ob das Update auf Version ' . $this->getVersion() . ' erfolgreich war oder fehlgeschlagen ist.',
+                    self::MESSAGE_ERROR
+                );
+                break;
+        }
     }
 
     /**
