@@ -692,9 +692,9 @@ class StdModule
             return false; // module is up-to-date
         }
 
-        if ($this->getVersion()) {
-            $from = ' von ' . $this->getVersion();
-        }
+        $from = $this->getVersion()
+              ? 'von ' . $this->getVersion()
+              : '';
 
         // TODO: extract to own private method
         if (isset($_SERVER['SCRIPT_NAME'], $_GET['set'])) {
@@ -717,7 +717,7 @@ class StdModule
         $this->addMessage(
             sprintf(
                 /** TRANSLATORS: %1$s: Module name. %2$s: Module current version. %3$s: Module new version. */
-                '%1$s benötigt ein Update von %2$s auf %3$s - Klicken Sie dafür beim Modul auf Update.',
+                '%1$s benötigt ein Update %2$s auf %3$s - Klicken Sie dafür beim Modul auf Update.',
                 $moduleName,
                 $from,
                 static::VERSION
